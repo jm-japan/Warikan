@@ -10,7 +10,12 @@ const Split = {
   },
 
   // Each group's weight = adults + children x child share. Uses this expense's own headcount if it has one.
+  // A ticket is charged exactly: adults x adult price + children x child price. Free entries cost nothing.
   weights(trip, e) {
+    if (e.kind === 'ticket') return Object.fromEntries(e.in.map(id => {
+      const n = e.tix[id] || { a: 0, c: 0 };
+      return [id, n.a * e.price.a + n.c * e.price.c];
+    }));
     const kid = (e.kid ?? trip.kid) / 100, w = {};
     for (const id of e.in) {
       const g = trip.groups.find(x => x.id === id);

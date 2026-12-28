@@ -81,6 +81,9 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 .counts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
 .step{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:15px}.step i{flex-basis:100%;font-style:normal;color:var(--soft)}
 .step button{width:44px;padding:0;font-size:20px}.step output{min-width:22px;text-align:center;font-weight:900}
+.tix .counts{grid-template-columns:repeat(3,1fr);gap:8px}.tix .step{gap:2px}.tix .step button{width:36px}.tix .step output{min-width:26px}
+.tix .h{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.price{font-size:24px;font-weight:900;min-height:56px}
 .gname{display:grid;grid-template-columns:1fr auto;gap:8px}
 #toast{position:fixed;inset:auto 16px 100px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;z-index:9;min-height:52px}
 #toast span{flex:1}#toast button{background:none;text-decoration:underline}
@@ -104,11 +107,15 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 
 <dialog id="expDlg"><form id="expForm" novalidate>
   <h2 id="expH"></h2>
-  <label for="amount" data-t="amount"></label>
-  <div class="cash"><input id="amount" inputmode="decimal" autocomplete="off" enterkeyhint="next"><select id="cur" aria-label="Currency"></select></div>
+  <fieldset style="padding-top:8px"><legend data-t="type"></legend><div class="chips" id="kinds"></div></fieldset>
+  <div class="two" id="prices"><div><label for="pa" data-t="pAdult"></label><input class="price" id="pa" inputmode="decimal" autocomplete="off"></div>
+  <div><label for="pc" data-t="pChild"></label><input class="price" id="pc" inputmode="decimal" autocomplete="off"></div></div>
+  <label for="amount" id="amountL" data-t="amount"></label>
+  <div class="cash" id="cash"><input id="amount" inputmode="decimal" autocomplete="off" enterkeyhint="next"><select id="cur" aria-label="Currency"></select></div>
   <label for="what" data-t="what"></label><input id="what" maxlength="120" autocomplete="off" enterkeyhint="done">
   <fieldset><legend data-t="whoPaid"></legend><div class="chips" id="payers"></div></fieldset>
-  <fieldset><legend data-t="sharedBy"></legend><div class="chips" id="sharers"></div></fieldset>
+  <fieldset id="tixBox" class="tix"><legend data-t="tickets"></legend><p class="note" style="clear:both" data-t="tixNote"></p><div id="tix"></div></fieldset>
+  <fieldset id="shareBox"><legend data-t="sharedBy"></legend><div class="chips" id="sharers"></div></fieldset>
   <details id="adj"><summary data-t="adjust"></summary><p class="note" data-t="adjustNote"></p>
     <div id="heads"></div><label for="ekid" data-t="kidPay"></label><select id="ekid"></select></details>
   <label for="date" data-t="date"></label><input id="date" type="date">
@@ -130,7 +137,7 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 </form></dialog>
 <div id="toast" role="status" hidden><span></span><button type="button"></button></div>
 
-<script src="split.js"></script>
+<script src="split.js?v=2"></script>
 <script type="module">
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#e0161d','#35a3d6','#f2a50c','#3f62d8','#ff8f80','#7c4fc4','#17907f','#8b909c'];
@@ -143,7 +150,7 @@ empty:'No expenses yet. Add the first one when somebody pays for something.',pai
 pays:(a,b)=>`${esc(a)} pays ${esc(b)}`,mark:'Mark paid',even:'All square. Nobody owes anything.',transfers:'To settle up',balances:'Each group',back:'gets back',owes:'owes',square:'square',paid:'Paid',share:'Share',sent:'Repaid',got:'Received',
 copy:'Copy summary for LINE',share2:'Share trip link',csv:'Download as spreadsheet (CSV)',copied:'Copied',undo:'Undo',deleted:'Deleted',saved:'Repayment recorded',
 eAmt:'Enter an amount above zero.',eWho:'Choose who paid.',eIn:'Choose at least one group to share the cost.',eZero:'Nobody is paying: raise the headcount or the child share.',eName:'Give every group a name.',eDup:'Two groups have the same name.',eRate:'Enter the exchange rate.',eUsed:'This group is in an expense, so it can’t be removed.',eSave:'Could not save to the shared list. Check the database rules.',
-per:(a,c)=>`${a} per adult`+(c?`, ${c} per child`:''),spent:'Total spent',type:'Type',to:'Paid to',currency:'Currency',expense:'Expense',exact:'Balances are rounded once at the end, so they always add up.'},
+per:(a,c)=>`${a} per adult`+(c?`, ${c} per child`:''),spent:'Total spent',type:'Type',ticket:'Ticket',meal:'Meal',other:'Other',pAdult:'Adult price',pChild:'Child / infant price',tickets:'Tickets for each group',tixNote:'Count anyone who gets in free under Free. Set a group to 0 if it isn’t going.',freeN:'Free',total:'Total',eTix:'Enter a price and at least one paid ticket.',ePa:'Enter the adult price, or count the adults as Free.',ePc:'Enter the child / infant price, or count the children as Free.',to:'Paid to',currency:'Currency',expense:'Expense',exact:'Balances are rounded once at the end, so they always add up.'},
 ja:{groups:'グループ',expenses:'支払い',settle:'精算',add:'支払いを追加',amount:'金額',what:'内容',whoPaid:'支払った人',sharedBy:'割り勘するグループ',adjust:'全員参加ではない場合：人数を変更',adjustNote:'この支払いだけに適用されます。',kidPay:'子どもの負担',date:'日付',del:'削除',cancel:'キャンセル',save:'保存',tripName:'旅行名',groupsH:'グループと人数',addGroup:'グループを追加',base:'精算する通貨',alt:'もう一つの通貨',none:'なし',
 newExp:'支払いを追加',editExp:'支払いを編集',newTrip:'旅行の設定',editTrip:'旅行とグループ',setNote:'グループ名と、大人・子どもの人数を入力してください。',adults:'大人',kids:'子ども',remove:'削除',group:'グループ',free:'無料',same:'大人と同じ',ofAdult:p=>`大人の${p}%`,rate:(a,b)=>`1 ${a} は何 ${b}？`,
 local:'この端末だけに保存されています。他の人には見えません。',synced:'リンクを知っている全員と共有中',pending:'電波待ちです。変更はこの端末に保存されています。',conn:'接続中…',fail:'共有リストに接続できません。電波を確認して再読み込みしてください。',missing:'この旅行が見つかりません。リンクを確認してください。',start:'新しい旅行を設定',
@@ -151,7 +158,7 @@ empty:'まだ支払いがありません。誰かが支払ったら追加して�
 pays:(a,b)=>`${esc(a)} → ${esc(b)}`,mark:'支払い済みにする',even:'精算は完了です。',transfers:'精算方法',balances:'グループごと',back:'受け取る',owes:'支払う',square:'精算済み',paid:'支払い',share:'負担',sent:'返済',got:'受取',
 copy:'LINE用にコピー',share2:'リンクを共有',csv:'CSVをダウンロード',copied:'コピーしました',undo:'元に戻す',deleted:'削除しました',saved:'返済を記録しました',
 eAmt:'金額を入力してください。',eWho:'支払った人を選んでください。',eIn:'割り勘するグループを選んでください。',eZero:'負担する人がいません。人数か子どもの負担を変更してください。',eName:'すべてのグループに名前を付けてください。',eDup:'同じ名前のグループがあります。',eRate:'為替レートを入力してください。',eUsed:'支払いに含まれているグループは削除できません。',eSave:'共有リストに保存できませんでした。データベースのルールを確認してください。',
-per:(a,c)=>`大人1人 ${a}`+(c?`、子ども1人 ${c}`:''),spent:'合計',type:'種類',to:'支払い先',currency:'通貨',expense:'支払い',exact:'端数は最後に一度だけ調整するので、合計は必ず一致します。'}};
+per:(a,c)=>`大人1人 ${a}`+(c?`、子ども1人 ${c}`:''),spent:'合計',type:'種類',ticket:'チケット',meal:'食事',other:'その他',pAdult:'大人料金',pChild:'子ども・幼児料金',tickets:'グループごとの枚数',tixNote:'無料で入場できる人は「無料」に数えてください。行かないグループは0にしてください。',freeN:'無料',total:'合計',eTix:'料金と、有料チケットを1枚以上入力してください。',ePa:'大人料金を入力するか、「無料」に数えてください。',ePc:'子ども・幼児料金を入力するか、「無料」に数えてください。',to:'支払い先',currency:'通貨',expense:'支払い',exact:'端数は最後に一度だけ調整するので、合計は必ず一致します。'}};
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let lang=ls.get('warikan:lang')||((navigator.language||'').startsWith('ja')?'ja':'en');
 let tab='E',trip=null,exp=[],id='',state='local',edit=null,draft=null,store=null;
@@ -217,11 +224,12 @@ function listView(){
   const s=[...exp].sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);let day='';
   return s.map(e=>{
     let h='';if(e.date!==day){day=e.date;const[y,m,d]=day.split('-');h=`<p class="day">${esc(new Date(y,m-1,d).toLocaleDateString(lang==='ja'?'ja-JP':'en-GB',{weekday:'short',day:'numeric',month:'short'}))}</p>`}
-    const sub=e.type==='repay'?T('repaid'):T('paidBy')(G(e.payer).name)+' · '+(trip.groups.every(g=>e.in.includes(g.id))&&!e.split?T('all'):e.in.map(i=>G(i).name+(e.split?` ${e.split[i]?.a??0}+${e.split[i]?.c??0}`:'')).join(', '));
+    const sub=e.type==='repay'?T('repaid'):T('paidBy')(G(e.payer).name)+(e.kind?' · '+T(e.kind):'')+' · '+(e.kind==='ticket'?tixText(e.tix):trip.groups.every(g=>e.in.includes(g.id))&&!e.split?T('all'):e.in.map(i=>G(i).name+(e.split?` ${e.split[i]?.a??0}+${e.split[i]?.c??0}`:'')).join(', '));
     const ttl=e.type==='repay'?T('repay')(G(e.payer).name,G(e.to).name):e.what||'—';
     const other=e.cur!==trip.base?`<small>${esc(money(e.amount,e.cur))}</small>`:'';
     return h+`<button class="row" type="button" data-a="edit" data-id="${esc(e.id)}"><i class="dot" style="background:${col(e.payer)}"></i><span><b>${esc(ttl)}</b><small>${esc(sub)}</small></span><span class="amt">${esc(money(Split.toBase(trip,e)))}${other}</span></button>`}).join('');
 }
+const tixText=t=>{const n=k=>Object.values(t).reduce((s,x)=>s+(+x[k]||0),0);return`${T('adults')} ${n('a')}, ${T('kids')} ${n('c')}, ${T('freeN')} ${n('f')}`};
 function settleView(r){
   const max=Math.max(1,...r.rows.map(x=>Math.abs(x.net)));
   return`<h2>${T('transfers')}</h2>`+(r.transfers.map((x,i)=>`<div class="pay"><span>${T('pays')(G(x.from).name,G(x.to).name)}</span><span class="big">${esc(money(x.amount))}</span><button type="button" data-a="mark" data-i="${i}">${T('mark')}</button></div>`).join('')||`<p>${T('even')}</p>`)+
@@ -241,17 +249,27 @@ function openExp(e){
   $('expH').textContent=T(e?'editExp':'newExp');$('expDel').hidden=!e;
   const cs=[trip.base,trip.alt].filter(Boolean);if(e&&!cs.includes(e.cur))cs.push(e.cur);
   $('cur').innerHTML=cs.map(c=>`<option>${esc(c)}</option>`).join('');$('cur').hidden=cs.length<2;$('cur').value=e?.cur||trip.base;
+  const kd=e?e.kind||'other':'meal';
+  $('kinds').innerHTML=['meal','ticket','other'].map(k=>`<label><input type="radio" name="kind" value="${k}"${k===kd?' checked':''}><span>${T(k)}</span></label>`).join('');
+  $('pa').value=e?.price?e.price.a/10**Split.digits(e.cur):'';$('pc').value=e?.price?e.price.c/10**Split.digits(e.cur):'';
   $('amount').value=e?e.amount/10**Split.digits(e.cur):'';$('what').value=e?.what||'';$('date').value=e?.date||today();
   const last=ls.get('warikan:payer'),py=e?.payer||last;
   $('payers').innerHTML=trip.groups.map(g=>`<label><input type="radio" name="payer" value="${esc(g.id)}"${g.id===py?' checked':''}><span><i class="dot" style="background:${col(g.id)}"></i>${esc(g.name)}</span></label>`).join('');
   $('sharers').innerHTML=trip.groups.map(g=>`<label><input type="checkbox" name="in" value="${esc(g.id)}"${!e||e.in.includes(g.id)?' checked':''}><span>${esc(g.name)}</span></label>`).join('');
-  draft={touched:!!e?.split,split:Object.fromEntries(trip.groups.map(g=>[g.id,e?.split?.[g.id]?{...e.split[g.id]}:{a:g.adults,c:g.kids}]))};
+  draft={touched:!!e?.split,tix:Object.fromEntries(trip.groups.map(g=>[g.id,e?.tix?{a:0,c:0,f:0,...e.tix[g.id]}:{a:g.adults,c:g.kids,f:0}])),split:Object.fromEntries(trip.groups.map(g=>[g.id,e?.split?.[g.id]?{...e.split[g.id]}:{a:g.adults,c:g.kids}]))};
   $('ekid').innerHTML=kidOpts(e?.kid??trip.kid);$('adj').open=!!(e?.split||e?.kid!=null);
-  heads();$('expDlg').showModal();if(!e)$('amount').focus();
+  $('tix').innerHTML=trip.groups.map(g=>{const i=esc(g.id),n=draft.tix[g.id];return`<div class="head"><div class="h"><span>${esc(g.name)}</span><span class="amt" data-sub="${i}"></span></div><div class="counts">${step(i,'a',n.a,T('adults'))}${step(i,'c',n.c,T('kids'))}${step(i,'f',n.f,T('freeN'))}</div></div>`}).join('');
+  kindBox();heads();$('expDlg').showModal();if(!e)$('amount').focus();
 }
+const kind=()=>document.querySelector('[name=kind]:checked').value;
+function kindBox(){const t=kind()==='ticket';$('prices').hidden=$('tixBox').hidden=!t;$('amount').hidden=$('amountL').hidden=$('shareBox').hidden=$('adj').hidden=t;$('cash').hidden=t&&$('cur').hidden}
 function readExp(){
+  if(kind()==='ticket'){
+    const cur=$('cur').value,f=10**Split.digits(cur),price={a:Math.round(num($('pa').value)*f),c:Math.round(num($('pc').value)*f)},tix={};
+    trip.groups.forEach(g=>tix[g.id]={...draft.tix[g.id]});
+    return{id:edit?.id||rnd(16),type:'expense',kind:'ticket',price,tix,amount:Object.values(tix).reduce((s,n)=>s+n.a*price.a+n.c*price.c,0),cur,what:$('what').value.trim(),payer:document.querySelector('[name=payer]:checked')?.value||'',in:Object.keys(tix).filter(i=>tix[i].a+tix[i].c+tix[i].f>0),date:$('date').value||today(),at:edit?.at||Date.now()}}
   const cur=$('cur').value,IN=[...document.querySelectorAll('[name=in]:checked')].map(x=>x.value),kid=+$('ekid').value;
-  const e={id:edit?.id||rnd(16),type:'expense',amount:Math.round(num($('amount').value)*10**Split.digits(cur)),cur,what:$('what').value.trim(),payer:document.querySelector('[name=payer]:checked')?.value||'',in:IN,date:$('date').value||today(),at:edit?.at||Date.now()};
+  const e={id:edit?.id||rnd(16),type:'expense',kind:kind(),amount:Math.round(num($('amount').value)*10**Split.digits(cur)),cur,what:$('what').value.trim(),payer:document.querySelector('[name=payer]:checked')?.value||'',in:IN,date:$('date').value||today(),at:edit?.at||Date.now()};
   if(draft.touched)e.split=Object.fromEntries(IN.map(i=>[i,draft.split[i]]));
   if(kid!==trip.kid)e.kid=kid;
   return e;
@@ -260,14 +278,19 @@ function heads(){
   const on=new Set([...document.querySelectorAll('[name=in]:checked')].map(x=>x.value));
   $('heads').innerHTML=trip.groups.filter(g=>on.has(g.id)).map(g=>`<div class="head"><b>${esc(g.name)}</b><div class="counts">${step(esc(g.id),'a',draft.split[g.id].a,T('adults'))}${step(esc(g.id),'c',draft.split[g.id].c,T('kids'))}</div></div>`).join('');preview();
 }
-function preview(){const e=readExp(),w=Split.weights(trip,e),s=Object.values(w).reduce((a,b)=>a+b,0),k=(e.kid??trip.kid)/100,b=Split.toBase(trip,e);
+function preview(){const e=readExp();
+  if(e.kind==='ticket'){trip.groups.forEach(g=>{const n=e.tix[g.id];document.querySelector(`[data-sub="${g.id}"]`).textContent=money(n.a*e.price.a+n.c*e.price.c,e.cur)});
+    $('preview').textContent=`${T('total')} ${money(e.amount,e.cur)} · ${tixText(e.tix)}`;return}
+  const w=Split.weights(trip,e),s=Object.values(w).reduce((a,b)=>a+b,0),k=(e.kid??trip.kid)/100,b=Split.toBase(trip,e);
   const kids=e.in.some(i=>(e.split?.[i]?.c??G(i).kids)>0);
   $('preview').textContent=b>0&&s>0?T('per')(money(Math.round(b/s)),kids?money(Math.round(b*k/s)):''):''}
-$('expForm').addEventListener('input',e=>e.target.name==='in'?heads():preview());
+$('expForm').addEventListener('input',e=>{if(e.target.name==='kind')kindBox();e.target.name==='in'?heads():preview()});
+$('tix').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const s=draft.tix[b.dataset.g],k=b.dataset.k;s[k]=Math.max(0,s[k]+ +b.dataset.step);b.parentNode.querySelector('output').textContent=s[k];preview()});
 $('heads').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const s=draft.split[b.dataset.g],k=b.dataset.k;s[k]=Math.max(0,s[k]+ +b.dataset.step);draft.touched=true;b.parentNode.querySelector('output').textContent=s[k];preview()});
 $('expForm').addEventListener('submit',ev=>{ev.preventDefault();const e=readExp();
   const w=Object.values(Split.weights(trip,e)).reduce((a,b)=>a+b,0);
-  const m=!(e.amount>0)?'eAmt':!e.payer?'eWho':!e.in.length?'eIn':!(w>0)?'eZero':'';
+  const has=k=>Object.values(e.tix).some(n=>n[k]>0);
+  const m=e.kind==='ticket'&&has('a')&&!$('pa').value.trim()?'ePa':e.kind==='ticket'&&has('c')&&!$('pc').value.trim()?'ePc':!(e.amount>0)?(e.kind==='ticket'?'eTix':'eAmt'):!e.payer?'eWho':!e.in.length?'eIn':!(w>0)?'eZero':'';
   if(m){$('expErr').textContent=T(m);return}
   ls.set('warikan:payer',e.payer);store.put(e);$('expDlg').close()});
 const drop=e=>{store.del(e.id);toast(T('deleted'),()=>store.put(e))};
@@ -309,7 +332,7 @@ async function copy(s){try{await navigator.clipboard.writeText(s);toast(T('copie
 function csv(){const q=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v)&&isNaN(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
   const rows=[[T('date'),T('type'),T('what'),T('whoPaid'),T('to'),T('amount'),T('currency'),T('amount')+' ('+trip.base+')',...trip.groups.map(g=>g.name+' '+T('share'))]];
   [...exp].sort((a,b)=>a.date.localeCompare(b.date)||a.at-b.at).forEach(e=>{const sh=e.type==='repay'?{}:Split.shares(trip,e),f=10**Split.digits(trip.base);
-    rows.push([e.date,T(e.type==='repay'?'repaid':'expense'),e.what,G(e.payer).name,e.to?G(e.to).name:'',e.amount/10**Split.digits(e.cur),e.cur,Split.toBase(trip,e)/f,...trip.groups.map(g=>((sh[g.id]||0)/f).toFixed(2))])});
+    rows.push([e.date,T(e.type==='repay'?'repaid':e.kind||'expense'),e.what,G(e.payer).name,e.to?G(e.to).name:'',e.amount/10**Split.digits(e.cur),e.cur,Split.toBase(trip,e)/f,...trip.groups.map(g=>((sh[g.id]||0)/f).toFixed(2))])});
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='trip-expenses.csv';a.click()}
 $('view').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='start')openSet();
