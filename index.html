@@ -150,7 +150,7 @@ empty:'No expenses yet. Add the first one when somebody pays for something.',pai
 pays:(a,b)=>`${esc(a)} pays ${esc(b)}`,mark:'Mark paid',even:'All square. Nobody owes anything.',transfers:'To settle up',balances:'Each group',back:'gets back',owes:'owes',square:'square',paid:'Paid',share:'Share',sent:'Repaid',got:'Received',
 copy:'Copy summary for LINE',share2:'Share trip link',csv:'Download as spreadsheet (CSV)',copied:'Copied',undo:'Undo',deleted:'Deleted',saved:'Repayment recorded',
 eAmt:'Enter an amount above zero.',eWho:'Choose who paid.',eIn:'Choose at least one group to share the cost.',eZero:'Nobody is paying: raise the headcount or the child share.',eName:'Give every group a name.',eDup:'Two groups have the same name.',eRate:'Enter the exchange rate.',eUsed:'This group is in an expense, so it can’t be removed.',eSave:'Could not save to the shared list. Check the database rules.',
-per:(a,c)=>`${a} per adult`+(c?`, ${c} per child`:''),spent:'Total spent',type:'Type',ticket:'Ticket',meal:'Meal',other:'Other',pAdult:'Adult price',pChild:'Child / infant price',tickets:'Tickets for each group',tixNote:'Count anyone who gets in free under Free. Set a group to 0 if it isn’t going.',freeN:'Free',total:'Total',eTix:'Enter a price and at least one paid ticket.',ePa:'Enter the adult price, or count the adults as Free.',ePc:'Enter the child / infant price, or count the children as Free.',to:'Paid to',currency:'Currency',expense:'Expense',exact:'Balances are rounded once at the end, so they always add up.'},
+per:(a,c)=>`${a} per adult`+(c?`, ${c} per child`:''),spent:'Total spent',dBlock:'This phone can’t reach Firebase. Turn off any ad blocker, VPN or private DNS, or switch between Wi-Fi and mobile data.',dLive:'Firebase answers, but the live connection is blocked. Reload the page to try another way of connecting.',dDb:n=>`Firebase has no Firestore database named “${n}”. Create one, or put your database’s name in config.js as databaseId.`,dKey:'Firebase rejected the API key. Check apiKey in config.js.',dApi:'Firestore is not switched on in this Firebase project. Create the database, or check projectId in config.js.',dRules:'Firebase refused access. Publish the text of firestore.rules in the Firestore Rules tab.',dOther:'Firebase says:',type:'Type',ticket:'Ticket',meal:'Meal',other:'Other',pAdult:'Adult price',pChild:'Child / infant price',tickets:'Tickets for each group',tixNote:'Count anyone who gets in free under Free. Set a group to 0 if it isn’t going.',freeN:'Free',total:'Total',eTix:'Enter a price and at least one paid ticket.',ePa:'Enter the adult price, or count the adults as Free.',ePc:'Enter the child / infant price, or count the children as Free.',to:'Paid to',currency:'Currency',expense:'Expense',exact:'Balances are rounded once at the end, so they always add up.'},
 ja:{groups:'グループ',expenses:'支払い',settle:'精算',add:'支払いを追加',amount:'金額',what:'内容',whoPaid:'支払った人',sharedBy:'割り勘するグループ',adjust:'全員参加ではない場合：人数を変更',adjustNote:'この支払いだけに適用されます。',kidPay:'子どもの負担',date:'日付',del:'削除',cancel:'キャンセル',save:'保存',tripName:'旅行名',groupsH:'グループと人数',addGroup:'グループを追加',base:'精算する通貨',alt:'もう一つの通貨',none:'なし',
 newExp:'支払いを追加',editExp:'支払いを編集',newTrip:'旅行の設定',editTrip:'旅行とグループ',setNote:'グループ名と、大人・子どもの人数を入力してください。',adults:'大人',kids:'子ども',remove:'削除',group:'グループ',free:'無料',same:'大人と同じ',ofAdult:p=>`大人の${p}%`,rate:(a,b)=>`1 ${a} は何 ${b}？`,
 local:'この端末だけに保存されています。他の人には見えません。',synced:'リンクを知っている全員と共有中',pending:'電波待ちです。変更はこの端末に保存されています。',conn:'接続中…',fail:'共有リストに接続できません。電波を確認して再読み込みしてください。',missing:'この旅行が見つかりません。リンクを確認してください。',start:'新しい旅行を設定',
@@ -158,7 +158,7 @@ empty:'まだ支払いがありません。誰かが支払ったら追加して�
 pays:(a,b)=>`${esc(a)} → ${esc(b)}`,mark:'支払い済みにする',even:'精算は完了です。',transfers:'精算方法',balances:'グループごと',back:'受け取る',owes:'支払う',square:'精算済み',paid:'支払い',share:'負担',sent:'返済',got:'受取',
 copy:'LINE用にコピー',share2:'リンクを共有',csv:'CSVをダウンロード',copied:'コピーしました',undo:'元に戻す',deleted:'削除しました',saved:'返済を記録しました',
 eAmt:'金額を入力してください。',eWho:'支払った人を選んでください。',eIn:'割り勘するグループを選んでください。',eZero:'負担する人がいません。人数か子どもの負担を変更してください。',eName:'すべてのグループに名前を付けてください。',eDup:'同じ名前のグループがあります。',eRate:'為替レートを入力してください。',eUsed:'支払いに含まれているグループは削除できません。',eSave:'共有リストに保存できませんでした。データベースのルールを確認してください。',
-per:(a,c)=>`大人1人 ${a}`+(c?`、子ども1人 ${c}`:''),spent:'合計',type:'種類',ticket:'チケット',meal:'食事',other:'その他',pAdult:'大人料金',pChild:'子ども・幼児料金',tickets:'グループごとの枚数',tixNote:'無料で入場できる人は「無料」に数えてください。行かないグループは0にしてください。',freeN:'無料',total:'合計',eTix:'料金と、有料チケットを1枚以上入力してください。',ePa:'大人料金を入力するか、「無料」に数えてください。',ePc:'子ども・幼児料金を入力するか、「無料」に数えてください。',to:'支払い先',currency:'通貨',expense:'支払い',exact:'端数は最後に一度だけ調整するので、合計は必ず一致します。'}};
+per:(a,c)=>`大人1人 ${a}`+(c?`、子ども1人 ${c}`:''),spent:'合計',dBlock:'Firebaseに接続できません。広告ブロッカー、VPN、プライベートDNSをオフにするか、Wi-Fiとモバイル通信を切り替えてください。',dLive:'Firebaseは応答していますが、リアルタイム接続がブロックされています。再読み込みすると別の方法で接続します。',dDb:n=>`Firebaseに「${n}」という名前のFirestoreデータベースがありません。作成するか、config.jsにdatabaseIdとして名前を追加してください。`,dKey:'FirebaseがAPIキーを拒否しました。config.jsのapiKeyを確認してください。',dApi:'このFirebaseプロジェクトでFirestoreが有効になっていません。データベースを作成するか、config.jsのprojectIdを確認してください。',dRules:'Firebaseがアクセスを拒否しました。Firestoreの「ルール」タブでfirestore.rulesの内容を公開してください。',dOther:'Firebaseからのメッセージ：',type:'種類',ticket:'チケット',meal:'食事',other:'その他',pAdult:'大人料金',pChild:'子ども・幼児料金',tickets:'グループごとの枚数',tixNote:'無料で入場できる人は「無料」に数えてください。行かないグループは0にしてください。',freeN:'無料',total:'合計',eTix:'料金と、有料チケットを1枚以上入力してください。',ePa:'大人料金を入力するか、「無料」に数えてください。',ePc:'子ども・幼児料金を入力するか、「無料」に数えてください。',to:'支払い先',currency:'通貨',expense:'支払い',exact:'端数は最後に一度だけ調整するので、合計は必ず一致します。'}};
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let lang=ls.get('warikan:lang')||((navigator.language||'').startsWith('ja')?'ja':'en');
 let tab='E',trip=null,exp=[],id='',state='local',edit=null,draft=null,store=null;
@@ -172,6 +172,22 @@ const num=s=>{const n=Number(String(s).normalize('NFKC').replace(/[,\s¥$€£]/
 
 /* ---------- storage: this phone, or Firestore when config.js has settings ---------- */
 const cfg=window.FIREBASE_CONFIG;
+/* If the shared list stays out of reach while online, ask Firebase directly and show the real reason. */
+const dbId=cfg?.databaseId||'(default)';let hint='',wt=null;
+const watch=()=>{wt??=setTimeout(async()=>{
+  if(id&&navigator.onLine&&(state==='pending'||state==='conn'))hint=await diagnose();
+  wt=null;render()},hint?20000:8000)};
+async function diagnose(){
+  let code='',msg='',ok=false;
+  try{const x=await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId||'')}/databases/${dbId}/documents/trips/${id}?key=${encodeURIComponent(cfg.apiKey||'')}`,{cache:'no-store'});
+    ok=x.ok;if(!ok){const e=(await x.json().catch(()=>({}))).error||{};code=e.status||x.status;msg=String(e.message||'')}
+  }catch{return T('dBlock')}
+  if(ok||/^Document /.test(msg)){ls.set('warikan:poll','1');return T('dLive')}
+  if(/database.*does not exist/i.test(msg))return T('dDb')(dbId);
+  if(/api key/i.test(msg))return T('dKey')+` (${code})`;
+  if(/has not been used|is disabled/i.test(msg))return T('dApi');
+  if(code==='PERMISSION_DENIED')return T('dRules');
+  return`${T('dOther')} ${code} ${msg.slice(0,160)}`}
 const readLocal=i=>{try{return JSON.parse(ls.get('warikan:trip:'+i))}catch{return null}};
 function localStore(){
   const save=()=>{ls.set('warikan:trip:'+id,JSON.stringify({trip,exp}));render()};
@@ -183,13 +199,15 @@ async function cloudStore(){
   const V='13.5.1',b=`https://www.gstatic.com/firebasejs/${V}/`;
   const [{initializeApp},F]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-firestore.js')]);
   const app=initializeApp(cfg);
-  const db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+  const db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()}),...(ls.get('warikan:poll')?{experimentalForceLongPolling:true}:{})},dbId);
   if(window.FIRESTORE_EMULATOR)F.connectFirestoreEmulator(db,'127.0.0.1',window.FIRESTORE_EMULATOR);
-  let off=[],pend={};
+  let off=[],pend={},seen={};
+  // A spare copy on this phone. If the trip is ever missing from the database, it is uploaded from here.
+  const keep=()=>{if(seen.t&&seen.e&&trip)ls.set('warikan:trip:'+id,JSON.stringify({trip,exp}))};
   const tdoc=()=>F.doc(db,'trips',id),ecol=()=>F.collection(db,'trips',id,'expenses');
   const w=p=>p.catch(e=>{console.error(e);toast(T('eSave'))});
   const api={open(){
-      off.forEach(f=>f());pend={};state='conn';render();
+      off.forEach(f=>f());pend={};seen={};state='conn';render();
       const o={includeMetadataChanges:true},bad=e=>{console.error(e);state='fail';render()};
       const mark=(k,m)=>{pend[k]=m.hasPendingWrites||m.fromCache;state=pend.t||pend.e?'pending':'synced'};
       off=[F.onSnapshot(tdoc(),o,s=>{
@@ -198,8 +216,8 @@ async function cloudStore(){
           const d=readLocal(id);                       // trip started before sync was switched on: upload it
           if(d?.trip){w(F.setDoc(tdoc(),d.trip));d.exp.forEach(e=>w(F.setDoc(F.doc(ecol(),e.id),e)));return}
           trip=null;state='missing';render();return}
-        trip=s.data();mark('t',s.metadata);render()},bad),
-      F.onSnapshot(ecol(),o,s=>{exp=s.docs.map(d=>({...d.data(),id:d.id}));if(trip)mark('e',s.metadata);render()},bad)]},
+        trip=s.data();seen.t=1;mark('t',s.metadata);keep();render()},bad),
+      F.onSnapshot(ecol(),o,s=>{exp=s.docs.map(d=>({...d.data(),id:d.id}));seen.e=1;if(trip)mark('e',s.metadata);keep();render()},bad)]},
     trip(t){const fresh=!trip;w(F.setDoc(tdoc(),t));trip=t;if(fresh)api.open();else render()},
     put(e){w(F.setDoc(F.doc(ecol(),e.id),e))},del(i){w(F.deleteDoc(F.doc(ecol(),i)))}};
   return api;
@@ -212,7 +230,7 @@ function render(){
   document.querySelectorAll('[data-lang]').forEach(b=>b.ariaPressed=b.dataset.lang===lang);$('cur').ariaLabel=T('currency');
   $('title').textContent=trip?.name||'Warikan 割り勘';
   $('setBtn').hidden=$('fab').hidden=!trip;document.querySelector('nav').hidden=!trip;
-  $('status').textContent=id?T(state):'';$('total').hidden=!trip;
+  const stuck=state==='pending'||state==='conn';if(!stuck)hint='';$('status').textContent=!id?'':stuck&&hint?hint:T(state);if(cfg&&stuck)watch();$('total').hidden=!trip;
   $('tabE').ariaSelected=tab==='E';$('tabS').ariaSelected=tab==='S';
   if(!trip){$('view').innerHTML=state==='conn'?'':`<div class="start"><button class="main" type="button" data-a="start">${T('start')}</button></div>`;return}
   const r=Split.compute(trip,exp);
