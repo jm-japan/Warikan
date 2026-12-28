@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070b">
+<title>Warikan trip split</title>
+<meta name="claude:search" content="A trip expense splitter in English and Japanese. Groups record who paid, how much and what for, split costs by adults and children, and see who owes who. Tropical hibiscus and palm header on black, expense list and balance bars. Similar to Splitwise or a warikan app.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307070b'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23e0161d'/%3E%3Cpath d='M16 5v22' stroke='%23fff8ea' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#0c0c12);--ink:light-dark(#14131a,#fff8ea);--soft:light-dark(#5c5a66,#b4b3c2);
+--line:light-dark(#e2dfd8,#2d2d3b);--field:light-dark(#f3f0e8,#1b1b26);--red:light-dark(#cf121c,#ff7b72);--btn:#d3131d;--good:light-dark(#1f5fa8,#7fd3ec);--art:#07070b url(flowers.svg) center/420px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;background:var(--field);padding:8px 14px;cursor:pointer;font-weight:700}
+input,select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);padding:8px 12px}
+:focus-visible{outline:3px solid light-dark(#2456d6,#8fb0ff);outline-offset:2px}
+.main{background:var(--btn);color:#fff}
+.wrap{max-width:680px;margin:auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{background:#07070b;color:#fff8ea;padding-bottom:18px}
+.art{background:var(--art);height:124px;padding-top:12px}
+.art .wrap{display:flex;justify-content:space-between;gap:8px}
+.art button{background:#07070b;color:#fff8ea}
+#lang{display:flex;background:#07070b;border-radius:12px;padding:3px}
+#lang button{min-height:44px;padding:6px 12px;border-radius:10px}
+#lang button[aria-pressed=true]{background:#fff8ea;color:#07070b}
+header h1{font-size:20px;font-weight:900;margin:14px 0 0;line-height:1.25;overflow-wrap:anywhere}
+#total{font-size:46px;font-weight:900;line-height:1.1;margin-top:4px;color:#ffc93c;font-variant-numeric:tabular-nums}
+#status{font-size:14px;margin:4px 0 0}
+nav{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+nav button{background:none;border-radius:0;min-height:52px;color:var(--soft);border-bottom:4px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--btn)}
+h2{font-size:19px;font-weight:900;margin:28px 0 8px;line-height:1.3}
+.note{color:var(--soft);font-size:14px;margin:4px 0}
+.day{font-size:14px;font-weight:700;color:var(--soft);margin:22px 0 0}
+.row{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;width:100%;text-align:start;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0;font-weight:500}
+.dot{width:14px;height:14px;border-radius:50%}
+.row b,.row small{display:block;overflow-wrap:anywhere}
+.row small{color:var(--soft);font-size:14px}
+.amt{font-weight:900;font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.pay{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.pay .big{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.pay button{grid-row:1/3;grid-column:2}
+.bal{padding:14px 0;border-bottom:1px solid var(--line)}
+.bal .h{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.bar{display:grid;grid-template-columns:1fr 1fr;height:14px;margin:8px 0;background:var(--field);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%}.bar span:first-child{display:flex;justify-content:flex-end;border-right:2px solid var(--ink)}
+.pos{color:var(--good)}.neg{color:var(--red)}
+.fab{position:fixed;inset:auto 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:3}
+.fab button{display:block;width:100%;max-width:648px;margin:auto;min-height:54px;font-size:18px}
+.empty{text-align:center;padding:44px 12px;color:var(--soft)}
+.start{background:var(--art);margin:24px 0;border-radius:22px;min-height:52vh;display:grid;place-items:center}.start button{font-size:18px;min-height:56px;padding:10px 24px;box-shadow:0 0 0 6px #07070b}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;border-radius:22px 22px 0 0;overflow:auto}
+@media(min-width:600px){dialog{margin:auto;border-radius:22px}}
+dialog::backdrop{background:#0009}
+dialog::before{content:"";display:block;height:56px;background:var(--art)}
+dialog form{padding:18px 16px 24px}
+dialog h2{margin:0 0 6px;font-size:22px}
+label,legend{font-weight:700;font-size:15px;display:block;margin:16px 0 6px;padding:0}
+fieldset{border:0;margin:0;padding:16px 0 0}legend{margin:0;float:left;width:100%;padding-bottom:6px}.chips{clear:both}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;position:relative;cursor:pointer}
+.chips input{position:absolute;inset:0;opacity:0;min-height:0;height:100%}
+.chips span{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:22px;overflow-wrap:anywhere}
+.chips input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chips input:focus-visible+span{outline:3px solid #2456d6;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cash{display:flex;gap:8px}.cash input{flex:1}.cash select{width:auto}
+#amount{font-size:30px;font-weight:900;min-height:60px}
+.acts{display:flex;gap:10px;margin-top:22px}.acts .main{flex:1;min-height:52px}
+.err{color:var(--red);font-weight:700;margin:12px 0 0}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline;margin-top:10px}
+.head{padding:10px 0;border-bottom:1px solid var(--line)}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.step{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:15px}.step i{flex-basis:100%;font-style:normal;color:var(--soft)}
+.step button{width:44px;padding:0;font-size:20px}.step output{min-width:22px;text-align:center;font-weight:900}
+.gname{display:grid;grid-template-columns:1fr auto;gap:8px}
+#toast{position:fixed;inset:auto 16px 100px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;z-index:9;min-height:52px}
+#toast span{flex:1}#toast button{background:none;text-decoration:underline}
+</style>
+<!-- Sync settings. While this file says null, the app keeps data on one phone only. -->
+<script src="config.js"></script>
+</head>
+<body>
+<header><div class="art"><div class="wrap">
+    <div id="lang" role="group" aria-label="Language / 言語"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ja" lang="ja">日本語</button></div>
+    <button id="setBtn" type="button" data-t="groups"></button></div></div>
+  <div class="wrap"><h1 id="title">Warikan</h1>
+  <div id="total"></div><p id="status" role="status"></p>
+</div></header>
+<nav role="tablist">
+  <button id="tabE" role="tab" type="button" data-t="expenses"></button>
+  <button id="tabS" role="tab" type="button" data-t="settle"></button>
+</nav>
+<main class="wrap"><div id="view"></div></main>
+<div class="fab" id="fab"><button class="main" id="add" type="button" data-t="add"></button></div>
+
+<dialog id="expDlg"><form id="expForm" novalidate>
+  <h2 id="expH"></h2>
+  <label for="amount" data-t="amount"></label>
+  <div class="cash"><input id="amount" inputmode="decimal" autocomplete="off" enterkeyhint="next"><select id="cur" aria-label="Currency"></select></div>
+  <label for="what" data-t="what"></label><input id="what" maxlength="120" autocomplete="off" enterkeyhint="done">
+  <fieldset><legend data-t="whoPaid"></legend><div class="chips" id="payers"></div></fieldset>
+  <fieldset><legend data-t="sharedBy"></legend><div class="chips" id="sharers"></div></fieldset>
+  <details id="adj"><summary data-t="adjust"></summary><p class="note" data-t="adjustNote"></p>
+    <div id="heads"></div><label for="ekid" data-t="kidPay"></label><select id="ekid"></select></details>
+  <label for="date" data-t="date"></label><input id="date" type="date">
+  <p class="note" id="preview" role="status"></p><p class="err" id="expErr" role="alert"></p>
+  <div class="acts"><button type="button" id="expDel" data-t="del"></button><button type="button" data-close data-t="cancel"></button><button class="main" data-t="save"></button></div>
+</form></dialog>
+
+<dialog id="setDlg"><form id="setForm" novalidate>
+  <h2 id="setH"></h2><p class="note" id="setNote"></p>
+  <label for="tname" data-t="tripName"></label><input id="tname" maxlength="60" autocomplete="off">
+  <h2 style="margin-top:24px" data-t="groupsH"></h2><div id="glist"></div>
+  <button type="button" id="gadd" data-t="addGroup" style="margin-top:12px"></button>
+  <label for="kid" data-t="kidPay"></label><select id="kid"></select>
+  <div class="two"><div><label for="base" data-t="base"></label><select id="base"></select></div>
+  <div><label for="alt" data-t="alt"></label><select id="alt"></select></div></div>
+  <div id="rateBox"><label for="rate" id="rateL"></label><input id="rate" inputmode="decimal" autocomplete="off"></div>
+  <p class="err" id="setErr" role="alert"></p>
+  <div class="acts"><button type="button" data-close data-t="cancel" id="setCancel"></button><button class="main" data-t="save"></button></div>
+</form></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button"></button></div>
+
+<script src="split.js"></script>
+<script type="module">
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['#e0161d','#35a3d6','#f2a50c','#3f62d8','#ff8f80','#7c4fc4','#17907f','#8b909c'];
+const CUR=['JPY','USD','EUR','GBP','AUD','KRW','TWD','THB','SGD','HKD','CNY','VND','IDR','MYR','PHP','NZD','CAD'];
+const TX={
+en:{groups:'Groups',expenses:'Expenses',settle:'Who owes who',add:'Add expense',amount:'How much',what:'What for',whoPaid:'Who paid',sharedBy:'Shared by',adjust:'Not everyone joined? Change the headcount',adjustNote:'Applies to this expense only.',kidPay:'A child pays',date:'Date',del:'Delete',cancel:'Cancel',save:'Save',tripName:'Trip name',groupsH:'Groups and headcount',addGroup:'Add a group',base:'Settle in',alt:'Second currency',none:'None',
+newExp:'New expense',editExp:'Edit expense',newTrip:'Set up the trip',editTrip:'Trip and groups',setNote:'Name each group and set how many adults and children are in it.',adults:'Adults',kids:'Children',remove:'Remove',group:'Group',free:'Nothing',same:'Same as an adult',ofAdult:p=>p+'% of an adult',rate:(a,b)=>`1 ${a} in ${b}`,
+local:'Saved on this phone only. Other phones can’t see it.',synced:'Shared with everyone who has the link',pending:'Waiting for signal. Your changes are kept on this phone.',conn:'Connecting…',fail:'Could not connect to the shared list. Check your signal, then reload.',missing:'This trip was not found. Check the link you were sent.',start:'Set up a new trip',
+empty:'No expenses yet. Add the first one when somebody pays for something.',paidBy:n=>n+' paid',all:'everyone',repay:(a,b)=>`${a} repaid ${b}`,repaid:'Repayment',
+pays:(a,b)=>`${esc(a)} pays ${esc(b)}`,mark:'Mark paid',even:'All square. Nobody owes anything.',transfers:'To settle up',balances:'Each group',back:'gets back',owes:'owes',square:'square',paid:'Paid',share:'Share',sent:'Repaid',got:'Received',
+copy:'Copy summary for LINE',share2:'Share trip link',csv:'Download as spreadsheet (CSV)',copied:'Copied',undo:'Undo',deleted:'Deleted',saved:'Repayment recorded',
+eAmt:'Enter an amount above zero.',eWho:'Choose who paid.',eIn:'Choose at least one group to share the cost.',eZero:'Nobody is paying: raise the headcount or the child share.',eName:'Give every group a name.',eDup:'Two groups have the same name.',eRate:'Enter the exchange rate.',eUsed:'This group is in an expense, so it can’t be removed.',eSave:'Could not save to the shared list. Check the database rules.',
+per:(a,c)=>`${a} per adult`+(c?`, ${c} per child`:''),spent:'Total spent',type:'Type',to:'Paid to',currency:'Currency',expense:'Expense',exact:'Balances are rounded once at the end, so they always add up.'},
+ja:{groups:'グループ',expenses:'支払い',settle:'精算',add:'支払いを追加',amount:'金額',what:'内容',whoPaid:'支払った人',sharedBy:'割り勘するグループ',adjust:'全員参加ではない場合：人数を変更',adjustNote:'この支払いだけに適用されます。',kidPay:'子どもの負担',date:'日付',del:'削除',cancel:'キャンセル',save:'保存',tripName:'旅行名',groupsH:'グループと人数',addGroup:'グループを追加',base:'精算する通貨',alt:'もう一つの通貨',none:'なし',
+newExp:'支払いを追加',editExp:'支払いを編集',newTrip:'旅行の設定',editTrip:'旅行とグループ',setNote:'グループ名と、大人・子どもの人数を入力してください。',adults:'大人',kids:'子ども',remove:'削除',group:'グループ',free:'無料',same:'大人と同じ',ofAdult:p=>`大人の${p}%`,rate:(a,b)=>`1 ${a} は何 ${b}？`,
+local:'この端末だけに保存されています。他の人には見えません。',synced:'リンクを知っている全員と共有中',pending:'電波待ちです。変更はこの端末に保存されています。',conn:'接続中…',fail:'共有リストに接続できません。電波を確認して再読み込みしてください。',missing:'この旅行が見つかりません。リンクを確認してください。',start:'新しい旅行を設定',
+empty:'まだ支払いがありません。誰かが支払ったら追加してください。',paidBy:n=>n+'が支払い',all:'全員',repay:(a,b)=>`${a} → ${b} 返済`,repaid:'返済',
+pays:(a,b)=>`${esc(a)} → ${esc(b)}`,mark:'支払い済みにする',even:'精算は完了です。',transfers:'精算方法',balances:'グループごと',back:'受け取る',owes:'支払う',square:'精算済み',paid:'支払い',share:'負担',sent:'返済',got:'受取',
+copy:'LINE用にコピー',share2:'リンクを共有',csv:'CSVをダウンロード',copied:'コピーしました',undo:'元に戻す',deleted:'削除しました',saved:'返済を記録しました',
+eAmt:'金額を入力してください。',eWho:'支払った人を選んでください。',eIn:'割り勘するグループを選んでください。',eZero:'負担する人がいません。人数か子どもの負担を変更してください。',eName:'すべてのグループに名前を付けてください。',eDup:'同じ名前のグループがあります。',eRate:'為替レートを入力してください。',eUsed:'支払いに含まれているグループは削除できません。',eSave:'共有リストに保存できませんでした。データベースのルールを確認してください。',
+per:(a,c)=>`大人1人 ${a}`+(c?`、子ども1人 ${c}`:''),spent:'合計',type:'種類',to:'支払い先',currency:'通貨',expense:'支払い',exact:'端数は最後に一度だけ調整するので、合計は必ず一致します。'}};
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let lang=ls.get('warikan:lang')||((navigator.language||'').startsWith('ja')?'ja':'en');
+let tab='E',trip=null,exp=[],id='',state='local',edit=null,draft=null,store=null;
+const T=k=>TX[lang][k];
+const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+const today=()=>{const d=new Date();return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+const G=i=>trip.groups.find(g=>g.id===i)||{name:'?',adults:0,kids:0};
+const col=i=>COL[Math.max(0,trip.groups.findIndex(g=>g.id===i))%COL.length];
+const money=(minor,c=trip.base)=>new Intl.NumberFormat(lang==='ja'?'ja-JP':'en-US',{style:'currency',currency:c,currencyDisplay:'narrowSymbol'}).format(minor/10**Split.digits(c));
+const num=s=>{const n=Number(String(s).normalize('NFKC').replace(/[,\s¥$€£]/g,''));return Number.isFinite(n)?n:0};
+
+/* ---------- storage: this phone, or Firestore when config.js has settings ---------- */
+const cfg=window.FIREBASE_CONFIG;
+const readLocal=i=>{try{return JSON.parse(ls.get('warikan:trip:'+i))}catch{return null}};
+function localStore(){
+  const save=()=>{ls.set('warikan:trip:'+id,JSON.stringify({trip,exp}));render()};
+  return{open(){const d=readLocal(id);trip=d?.trip||null;exp=d?.exp||[];state=trip?'local':'missing';render()},
+    trip(t){trip=t;state='local';save()},
+    put(e){exp=[...exp.filter(x=>x.id!==e.id),e];save()},del(i){exp=exp.filter(x=>x.id!==i);save()}};
+}
+async function cloudStore(){
+  const V='13.5.1',b=`https://www.gstatic.com/firebasejs/${V}/`;
+  const [{initializeApp},F]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-firestore.js')]);
+  const app=initializeApp(cfg);
+  const db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+  if(window.FIRESTORE_EMULATOR)F.connectFirestoreEmulator(db,'127.0.0.1',window.FIRESTORE_EMULATOR);
+  let off=[],pend={};
+  const tdoc=()=>F.doc(db,'trips',id),ecol=()=>F.collection(db,'trips',id,'expenses');
+  const w=p=>p.catch(e=>{console.error(e);toast(T('eSave'))});
+  const api={open(){
+      off.forEach(f=>f());pend={};state='conn';render();
+      const o={includeMetadataChanges:true},bad=e=>{console.error(e);state='fail';render()};
+      const mark=(k,m)=>{pend[k]=m.hasPendingWrites||m.fromCache;state=pend.t||pend.e?'pending':'synced'};
+      off=[F.onSnapshot(tdoc(),o,s=>{
+        if(!s.exists()){
+          if(s.metadata.fromCache)return;
+          const d=readLocal(id);                       // trip started before sync was switched on: upload it
+          if(d?.trip){w(F.setDoc(tdoc(),d.trip));d.exp.forEach(e=>w(F.setDoc(F.doc(ecol(),e.id),e)));return}
+          trip=null;state='missing';render();return}
+        trip=s.data();mark('t',s.metadata);render()},bad),
+      F.onSnapshot(ecol(),o,s=>{exp=s.docs.map(d=>({...d.data(),id:d.id}));if(trip)mark('e',s.metadata);render()},bad)]},
+    trip(t){const fresh=!trip;w(F.setDoc(tdoc(),t));trip=t;if(fresh)api.open();else render()},
+    put(e){w(F.setDoc(F.doc(ecol(),e.id),e))},del(i){w(F.deleteDoc(F.doc(ecol(),i)))}};
+  return api;
+}
+
+/* ---------- screens ---------- */
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.ariaPressed=b.dataset.lang===lang);$('cur').ariaLabel=T('currency');
+  $('title').textContent=trip?.name||'Warikan 割り勘';
+  $('setBtn').hidden=$('fab').hidden=!trip;document.querySelector('nav').hidden=!trip;
+  $('status').textContent=id?T(state):'';$('total').hidden=!trip;
+  $('tabE').ariaSelected=tab==='E';$('tabS').ariaSelected=tab==='S';
+  if(!trip){$('view').innerHTML=state==='conn'?'':`<div class="start"><button class="main" type="button" data-a="start">${T('start')}</button></div>`;return}
+  const r=Split.compute(trip,exp);
+  $('total').textContent=money(r.total);
+  $('view').innerHTML=tab==='E'?listView():settleView(r);
+}
+function listView(){
+  if(!exp.length)return`<p class="empty">${T('empty')}</p>`;
+  const s=[...exp].sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);let day='';
+  return s.map(e=>{
+    let h='';if(e.date!==day){day=e.date;const[y,m,d]=day.split('-');h=`<p class="day">${esc(new Date(y,m-1,d).toLocaleDateString(lang==='ja'?'ja-JP':'en-GB',{weekday:'short',day:'numeric',month:'short'}))}</p>`}
+    const sub=e.type==='repay'?T('repaid'):T('paidBy')(G(e.payer).name)+' · '+(trip.groups.every(g=>e.in.includes(g.id))&&!e.split?T('all'):e.in.map(i=>G(i).name+(e.split?` ${e.split[i]?.a??0}+${e.split[i]?.c??0}`:'')).join(', '));
+    const ttl=e.type==='repay'?T('repay')(G(e.payer).name,G(e.to).name):e.what||'—';
+    const other=e.cur!==trip.base?`<small>${esc(money(e.amount,e.cur))}</small>`:'';
+    return h+`<button class="row" type="button" data-a="edit" data-id="${esc(e.id)}"><i class="dot" style="background:${col(e.payer)}"></i><span><b>${esc(ttl)}</b><small>${esc(sub)}</small></span><span class="amt">${esc(money(Split.toBase(trip,e)))}${other}</span></button>`}).join('');
+}
+function settleView(r){
+  const max=Math.max(1,...r.rows.map(x=>Math.abs(x.net)));
+  return`<h2>${T('transfers')}</h2>`+(r.transfers.map((x,i)=>`<div class="pay"><span>${T('pays')(G(x.from).name,G(x.to).name)}</span><span class="big">${esc(money(x.amount))}</span><button type="button" data-a="mark" data-i="${i}">${T('mark')}</button></div>`).join('')||`<p>${T('even')}</p>`)+
+  `<h2>${T('balances')}</h2>`+r.rows.map(x=>{const g=G(x.id),w=Math.abs(x.net)/max*100,s=x.net>0?'pos':x.net<0?'neg':'';
+    return`<div class="bal"><div class="h"><span>${esc(g.name)}</span><span class="${s}">${x.net?T(x.net>0?'back':'owes')+' '+esc(money(Math.abs(x.net))):T('square')}</span></div>
+    <div class="bar"><span>${x.net<0?`<i style="width:${w}%;background:var(--red)"></i>`:''}</span><span>${x.net>0?`<i style="width:${w}%;background:var(--good)"></i>`:''}</span></div>
+    <p class="note">${T('adults')} ${+g.adults}, ${T('kids')} ${+g.kids} · ${T('paid')} ${esc(money(x.paid))} · ${T('share')} ${esc(money(x.share))}${x.sent?` · ${T('sent')} ${esc(money(x.sent))}`:''}${x.got?` · ${T('got')} ${esc(money(x.got))}`:''}</p></div>`}).join('')+
+  `<p class="note">${T('exact')}</p><div class="chips" style="margin:20px 0"><button type="button" class="main" data-a="copy">${T('copy')}</button>${cfg?`<button type="button" data-a="share">${T('share2')}</button>`:''}<button type="button" data-a="csv">${T('csv')}</button></div>`;
+}
+let tt;function toast(m,undo){clearTimeout(tt);const b=$('toast');b.hidden=false;b.firstElementChild.textContent=m;const u=b.lastElementChild;u.hidden=!undo;u.textContent=T('undo');u.onclick=()=>{undo();b.hidden=true};tt=setTimeout(()=>b.hidden=true,undo?8000:3500)}
+const kidOpts=v=>[0,25,50,75,100].map(p=>`<option value="${p}"${p===v?' selected':''}>${p===0?T('free'):p===100?T('same'):T('ofAdult')(p)}</option>`).join('');
+const step=(i,k,v,l)=>`<span class="step"><i>${l}</i><button type="button" data-step="-1" data-g="${i}" data-k="${k}" aria-label="${l} −1">−</button><output>${+v}</output><button type="button" data-step="1" data-g="${i}" data-k="${k}" aria-label="${l} +1">+</button></span>`;
+
+/* ---------- expense form ---------- */
+function openExp(e){
+  edit=e||null;$('expForm').reset();$('expErr').textContent='';
+  $('expH').textContent=T(e?'editExp':'newExp');$('expDel').hidden=!e;
+  const cs=[trip.base,trip.alt].filter(Boolean);if(e&&!cs.includes(e.cur))cs.push(e.cur);
+  $('cur').innerHTML=cs.map(c=>`<option>${esc(c)}</option>`).join('');$('cur').hidden=cs.length<2;$('cur').value=e?.cur||trip.base;
+  $('amount').value=e?e.amount/10**Split.digits(e.cur):'';$('what').value=e?.what||'';$('date').value=e?.date||today();
+  const last=ls.get('warikan:payer'),py=e?.payer||last;
+  $('payers').innerHTML=trip.groups.map(g=>`<label><input type="radio" name="payer" value="${esc(g.id)}"${g.id===py?' checked':''}><span><i class="dot" style="background:${col(g.id)}"></i>${esc(g.name)}</span></label>`).join('');
+  $('sharers').innerHTML=trip.groups.map(g=>`<label><input type="checkbox" name="in" value="${esc(g.id)}"${!e||e.in.includes(g.id)?' checked':''}><span>${esc(g.name)}</span></label>`).join('');
+  draft={touched:!!e?.split,split:Object.fromEntries(trip.groups.map(g=>[g.id,e?.split?.[g.id]?{...e.split[g.id]}:{a:g.adults,c:g.kids}]))};
+  $('ekid').innerHTML=kidOpts(e?.kid??trip.kid);$('adj').open=!!(e?.split||e?.kid!=null);
+  heads();$('expDlg').showModal();if(!e)$('amount').focus();
+}
+function readExp(){
+  const cur=$('cur').value,IN=[...document.querySelectorAll('[name=in]:checked')].map(x=>x.value),kid=+$('ekid').value;
+  const e={id:edit?.id||rnd(16),type:'expense',amount:Math.round(num($('amount').value)*10**Split.digits(cur)),cur,what:$('what').value.trim(),payer:document.querySelector('[name=payer]:checked')?.value||'',in:IN,date:$('date').value||today(),at:edit?.at||Date.now()};
+  if(draft.touched)e.split=Object.fromEntries(IN.map(i=>[i,draft.split[i]]));
+  if(kid!==trip.kid)e.kid=kid;
+  return e;
+}
+function heads(){
+  const on=new Set([...document.querySelectorAll('[name=in]:checked')].map(x=>x.value));
+  $('heads').innerHTML=trip.groups.filter(g=>on.has(g.id)).map(g=>`<div class="head"><b>${esc(g.name)}</b><div class="counts">${step(esc(g.id),'a',draft.split[g.id].a,T('adults'))}${step(esc(g.id),'c',draft.split[g.id].c,T('kids'))}</div></div>`).join('');preview();
+}
+function preview(){const e=readExp(),w=Split.weights(trip,e),s=Object.values(w).reduce((a,b)=>a+b,0),k=(e.kid??trip.kid)/100,b=Split.toBase(trip,e);
+  const kids=e.in.some(i=>(e.split?.[i]?.c??G(i).kids)>0);
+  $('preview').textContent=b>0&&s>0?T('per')(money(Math.round(b/s)),kids?money(Math.round(b*k/s)):''):''}
+$('expForm').addEventListener('input',e=>e.target.name==='in'?heads():preview());
+$('heads').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const s=draft.split[b.dataset.g],k=b.dataset.k;s[k]=Math.max(0,s[k]+ +b.dataset.step);draft.touched=true;b.parentNode.querySelector('output').textContent=s[k];preview()});
+$('expForm').addEventListener('submit',ev=>{ev.preventDefault();const e=readExp();
+  const w=Object.values(Split.weights(trip,e)).reduce((a,b)=>a+b,0);
+  const m=!(e.amount>0)?'eAmt':!e.payer?'eWho':!e.in.length?'eIn':!(w>0)?'eZero':'';
+  if(m){$('expErr').textContent=T(m);return}
+  ls.set('warikan:payer',e.payer);store.put(e);$('expDlg').close()});
+const drop=e=>{store.del(e.id);toast(T('deleted'),()=>store.put(e))};
+$('expDel').onclick=()=>{drop(edit);$('expDlg').close()};
+
+/* ---------- trip form ---------- */
+let gs=[];
+function openSet(){
+  gs=trip?trip.groups.map(g=>({...g})):[1,2,3,4].map(()=>({id:rnd(6),name:'',adults:2,kids:0}));
+  $('setErr').textContent='';$('setH').textContent=T(trip?'editTrip':'newTrip');$('setNote').textContent=T('setNote');
+  $('tname').value=trip?.name||'';$('kid').innerHTML=kidOpts(trip?.kid??50);
+  $('base').innerHTML=CUR.map(c=>`<option>${c}</option>`).join('');$('base').value=trip?.base||'JPY';
+  // Amounts already entered are stored against a currency, so the settling currency is fixed once spending starts.
+  $('base').disabled=exp.length>0;
+  $('alt').innerHTML=`<option value="">${T('none')}</option>`+CUR.map(c=>`<option>${c}</option>`).join('');$('alt').value=trip?.alt||'';
+  $('alt').disabled=exp.some(e=>e.cur!==trip?.base);
+  $('rate').value=trip?.rate||'';rateBox();glist();$('setDlg').showModal();
+}
+const rateBox=()=>{$('rateBox').hidden=!$('alt').value||$('alt').value===$('base').value;$('rateL').textContent=T('rate')($('alt').value,$('base').value)};
+$('alt').onchange=$('base').onchange=rateBox;
+function glist(){$('glist').innerHTML=gs.map((g,i)=>`<div class="head"><div class="gname"><input id="gn${i}" data-n="${i}" aria-label="${T('group')} ${i+1}" placeholder="${T('group')} ${i+1}" maxlength="40" autocomplete="off" value="${esc(g.name)}">${gs.length>2?`<button type="button" data-rm="${i}">${T('remove')}</button>`:''}</div><div class="counts">${step(i,'adults',g.adults,T('adults'))}${step(i,'kids',g.kids,T('kids'))}</div></div>`).join('');$('gadd').hidden=gs.length>=8}
+$('glist').addEventListener('input',e=>gs[e.target.dataset.n].name=e.target.value);
+$('glist').addEventListener('click',e=>{const s=e.target.closest('[data-step]'),r=e.target.closest('[data-rm]');
+  if(s){const g=gs[s.dataset.g],k=s.dataset.k;g[k]=Math.max(0,Math.min(30,g[k]+ +s.dataset.step));s.parentNode.querySelector('output').textContent=g[k]}
+  if(r){const g=gs[r.dataset.rm];if(exp.some(x=>x.payer===g.id||x.to===g.id||x.in?.includes(g.id))){$('setErr').textContent=T('eUsed');return}gs.splice(r.dataset.rm,1);glist()}});
+$('gadd').onclick=()=>{gs.push({id:rnd(6),name:'',adults:2,kids:0});glist()};
+$('setForm').addEventListener('submit',ev=>{ev.preventDefault();
+  gs.forEach(g=>g.name=g.name.trim());const names=gs.map(g=>g.name);
+  const base=$('base').value,alt=$('alt').value===base?'':$('alt').value,rate=num($('rate').value);
+  const m=names.some(n=>!n)?'eName':new Set(names).size<names.length?'eDup':alt&&!(rate>0)?'eRate':'';
+  if(m){$('setErr').textContent=T(m);return}
+  if(!trip){id=rnd(24);location.hash=id;ls.set('warikan:last',id);exp=[]}
+  store.trip({name:$('tname').value.trim(),groups:gs,kid:+$('kid').value,base,alt,rate:alt?rate:0});$('setDlg').close()});
+
+/* ---------- buttons ---------- */
+function summary(){const r=Split.compute(trip,exp);
+  return[trip.name||'Warikan',T('spent')+': '+money(r.total),'',...r.rows.map(x=>`${G(x.id).name}: ${T('paid')} ${money(x.paid)} / ${T('share')} ${money(x.share)}`),'',...(r.transfers.length?r.transfers.map(x=>`${G(x.from).name} → ${G(x.to).name}: ${money(x.amount)}`):[T('even')])].join('\n')}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast(T('copied'))}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove();toast(T('copied'))}}
+function csv(){const q=v=>{v=String(v??'');if(/^[=+\-@\t]/.test(v)&&isNaN(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+  const rows=[[T('date'),T('type'),T('what'),T('whoPaid'),T('to'),T('amount'),T('currency'),T('amount')+' ('+trip.base+')',...trip.groups.map(g=>g.name+' '+T('share'))]];
+  [...exp].sort((a,b)=>a.date.localeCompare(b.date)||a.at-b.at).forEach(e=>{const sh=e.type==='repay'?{}:Split.shares(trip,e),f=10**Split.digits(trip.base);
+    rows.push([e.date,T(e.type==='repay'?'repaid':'expense'),e.what,G(e.payer).name,e.to?G(e.to).name:'',e.amount/10**Split.digits(e.cur),e.cur,Split.toBase(trip,e)/f,...trip.groups.map(g=>((sh[g.id]||0)/f).toFixed(2))])});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='trip-expenses.csv';a.click()}
+$('view').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='start')openSet();
+  if(a==='edit'){const e=exp.find(x=>x.id===b.dataset.id);if(!e)return;if(e.type==='repay')drop(e);else openExp(e)}
+  if(a==='mark'){const x=Split.compute(trip,exp).transfers[b.dataset.i];const e={id:rnd(16),type:'repay',payer:x.from,to:x.to,amount:x.amount,cur:trip.base,what:'',in:[],date:today(),at:Date.now()};store.put(e);toast(T('saved'),()=>store.del(e.id))}
+  if(a==='copy')copy(summary());if(a==='csv')csv();
+  if(a==='share')navigator.share?navigator.share({title:trip.name||'Warikan',url:location.href}).catch(()=>{}):copy(location.href)});
+$('add').onclick=()=>openExp();$('setBtn').onclick=openSet;
+$('tabE').onclick=()=>{tab='E';render()};$('tabS').onclick=()=>{tab='S';render()};
+$('lang').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;ls.set('warikan:lang',lang);render()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* ---------- start ---------- */
+render();
+try{store=cfg?await cloudStore():localStore()}catch(e){console.error(e);id=id||'x';state='fail';render()}
+function boot(){const h=location.hash.slice(1);const next=/^[a-z0-9]{20,40}$/.test(h)?h:ls.get('warikan:last')||'';
+  if(!store||!next||(next===id&&trip))return;id=next;trip=null;exp=[];if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);ls.set('warikan:last',id);store.open()}
+boot();addEventListener('hashchange',boot);
+</script>
+</body>
+</html>

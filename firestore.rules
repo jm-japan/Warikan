@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The random 24-letter trip code in the link is the key: with it you can read and edit that trip.
+    // Nobody can list trips, so codes can't be discovered.
+    match /trips/{trip} {
+      allow get: if trip.size() >= 20;
+      allow create, update: if trip.size() >= 20
+        && request.resource.data.groups is list
+        && request.resource.data.groups.size() <= 8;
+      allow list, delete: if false;
+
+      match /expenses/{expense} {
+        allow read, delete: if trip.size() >= 20;
+        allow create, update: if trip.size() >= 20
+          && request.resource.data.amount is int
+          && request.resource.data.amount > 0
+          && request.resource.data.payer is string
+          && request.resource.data.what is string
+          && request.resource.data.what.size() <= 120;
+      }
+    }
+  }
+}
